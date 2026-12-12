@@ -1,0 +1,18 @@
+# Build artifacts (Directory.Build.props redirects obj/bin outside this folder;
+# these entries are a safety net).
+src/obj/
+src/bin/
+src/.vs/
+
+# Internal development material, kept local only.
+notes/
+CLAUDE.md
+KSP-Prestazioni.md
+
+# Release packages and their config for 000_MASTER/tools/make_release.py.
+*.zip
+release.json
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
