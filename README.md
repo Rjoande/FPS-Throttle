@@ -46,7 +46,7 @@ Measured by switching a single lever off and on in the same scene:
 | Same airliner, 87 static objects switched off | Far statics | 21.9 → 17.5 ms | 46 → 57 FPS |
 | Station breaking up on re-entry, 10 vessels loaded | Secondary effects | 34.4 → 26.2 ms | 29 → 38 FPS |
 
-Test system: Intel Core Ultra 9 285K, 64 GB of RAM, NVIDIA RTX 5080 16 GB, Windows, 3840 x 2160 with vertical sync at 60 Hz (so nothing reads above 60 FPS), on a heavily modded install with Scatterer, EVE, Parallax, TUFX, Firefly and AvionicsSystems among others. Your numbers will differ.
+Test system: Intel Core Ultra 9 285K, 64 GB of RAM, NVIDIA RTX 5080 16 GB, Windows 11, 3840 x 2160 with vertical sync at 60 Hz (so nothing reads above 60 FPS), on a heavily modded (~200) install with Scatterer, EVE, Parallax, TUFX, Firefly and AvionicsSystems among others. Your numbers will differ.
 
 ## The window
 
