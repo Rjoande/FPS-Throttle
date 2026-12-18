@@ -8,6 +8,8 @@ A Kerbal Space Program mod that watches the frame time while you fly and, when t
 
 On a heavily modded game the limit is usually one processor core, not the graphics card: scripts, physics and the processor's share of rendering all queue on the main thread. Lowering the resolution or the shadow quality gains almost nothing there. What does help is doing less work: FPS Throttle does that only while it is needed.
 
+The other half of the idea is to lose as little as possible of what you see. The levers go first for things that are out of sight or out of reach: scenery tens of kilometres away, cockpit screens while you are looking at the craft from outside, effects on pieces you are not flying. In the test flights so far no significant change in how the game looks was noticed.
+
 ## How it works
 
 A governor compares the measured frame time with your target and moves between four states, one step at a time:
@@ -36,15 +38,15 @@ A lever whose mod is missing, or is a version it does not recognise, says so in 
 
 **What counts as debris:** vessels of type Debris, and any piece that came off the active vessel during the flight, whatever the game calls it. Never a vessel with somebody aboard, the active vessel or its target. By default, pieces with crew seats, with a command part or probe core, and asteroids and comets are left alone; each of these has a box under **Options**. Unloaded debris is not deleted: the game treats it as it treats any vessel out of range.
 
-Measured on one heavily modded install (RTX 5080), by switching a single lever off and on in the same scene:
+Measured by switching a single lever off and on in the same scene:
 
-| Scene | Lever | Frame time |
-|---|---|---|
-| Airliner with 15 MAS screens, external view | MAS screens | 47.8 → 17.0 ms |
-| Same, 87 static objects in range | Far statics | 21.9 → 17.5 ms |
-| Station breaking up on re-entry, 10 vessels loaded | Secondary effects | 34.4 → 26.2 ms |
+| Scene | Lever | Frame time | Frame rate |
+|-------|-------|------------|------------|
+| Airliner with 15 MAS screens, external view | MAS screens | 47.8 → 17.0 ms | 21 → 59 FPS |
+| Same airliner, 87 static objects switched off | Far statics | 21.9 → 17.5 ms | 46 → 57 FPS |
+| Station breaking up on re-entry, 10 vessels loaded | Secondary effects | 34.4 → 26.2 ms | 29 → 38 FPS |
 
-Your numbers will differ.
+Test system: Intel Core Ultra 9 285K, 64 GB of RAM, NVIDIA RTX 5080 16 GB, Windows, 3840 x 2160 with vertical sync at 60 Hz (so nothing reads above 60 FPS), on a heavily modded install with Scatterer, EVE, Parallax, TUFX, Firefly and AvionicsSystems among others. Your numbers will differ.
 
 ## The window
 
@@ -69,11 +71,19 @@ Defaults are in `GameData/FPSThrottle/FPSThrottle.cfg`, with a comment on every 
 
 - Works in flight only.
 - English only.
-- When the graphics card is the limit (some volumetric effect mods can do that), the levers help little: they save processor time.
+- When the graphics card is the limit (some volumetric effect mods can do that), the levers help little: they save processor time. For that side, look at [KerbalOverEngineering (KOE)](https://forum.kerbalspaceprogram.com/topic/232077-1125-kerbaloverengineering-koe-performance-optimization-for-ksp-and-its-mods/), which optimises the game and its graphics mods and complements FPS Throttle rather than overlapping with it.
 - With **Keep command parts** unticked, a probe or lander you undock on purpose is unloaded beyond 150 m like any other piece, while the governor is in Limit or above.
 - After a quickload, pieces that separated before the save count as debris only if the game classes them as Debris.
-- "Secondary effects" is written for Firefly 1.0.6 and may need an update when Firefly changes.
+- "Secondary effects" is written for Firefly 1.0.6 and may need an update if Firefly changes.
 - The target is a frame rate to hold, not a cap: the mod never slows the game down.
+
+## Suggest a lever
+
+Every lever so far comes from something measured on one install. If you know a mod, or a part of the stock game, that costs frames and could be slowed down or switched off while nobody is looking at it, please say so in an issue on the GitHub page: what it is, in which scene it hurts, and if you can a `KSP.log` with two snapshots. Mods that already expose a setting for it are the easiest to add.
+
+## Credits
+
+Written with the help of [Claude Code](https://claude.com/claude-code) (Claude Fable 5.2).
 
 ## License
 
