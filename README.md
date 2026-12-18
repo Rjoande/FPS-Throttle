@@ -1,0 +1,80 @@
+# FPS Throttle
+
+A Kerbal Space Program mod that watches the frame time while you fly and, when the game falls below the frame rate you ask for, switches off or slows down things you are not looking at. When the frame rate recovers, it gives them back.
+
+**This is a public beta (0.3.0).** It has been flown on one heavily modded install. The settings file may still change between versions.
+
+## Why
+
+On a heavily modded game the limit is usually one processor core, not the graphics card: scripts, physics and the processor's share of rendering all queue on the main thread. Lowering the resolution or the shadow quality gains almost nothing there. What does help is doing less work: FPS Throttle does that only while it is needed.
+
+## How it works
+
+A governor compares the measured frame time with your target and moves between four states, one step at a time:
+
+| State | When | 
+|---|---|
+| Rest | above the target plus a margin |
+| Alert | within the margin |
+| Limit | below the target |
+| Emergency | below half the target |
+
+Each state tightens a set of **levers**. A state is left again only after the frame rate has held for a few seconds, and a release that had to be undone is retried later and later, so the levers do not flap.
+
+The target is 60 FPS, and 40 FPS within 10 km of a launch site, where the scenery makes 60 unrealistic. With vertical sync or a frame limiter at or below the target, a frame held at the cap counts as on target.
+
+## Levers
+
+| Lever | What it does | Needs |
+|---|---|---|
+| **Far statics** | Launch sites and other static scenery far from the active vessel are switched off, and come back as you approach. Always on beyond 80 km; closer in as the state rises. | nothing |
+| **MAS screens** | Text on AvionicsSystems screens stops updating outside the cockpit view and updates less often inside it; screen cameras are off outside the cockpit view. | [AvionicsSystems (MAS)](https://github.com/MOARdV/AvionicsSystems) |
+| **Secondary effects** | From Alert up, Firefly's re-entry effects are kept on the active vessel only. Also removes the effect cameras Firefly 1.0.6 leaves behind when a vessel breaks up. | [Firefly](https://github.com/M1rageDev/Firefly) 1.0.6 |
+| **Debris** | From Limit up, debris is unloaded 150 m from the active vessel instead of the usual 2.5 to 22.5 km. | nothing |
+
+A lever whose mod is missing, or is a version it does not recognise, says so in the window and does nothing.
+
+**What counts as debris:** vessels of type Debris, and any piece that came off the active vessel during the flight, whatever the game calls it. Never a vessel with somebody aboard, the active vessel or its target. By default, pieces with crew seats, with a command part or probe core, and asteroids and comets are left alone; each of these has a box under **Options**. Unloaded debris is not deleted: the game treats it as it treats any vessel out of range.
+
+Measured on one heavily modded install (RTX 5080), by switching a single lever off and on in the same scene:
+
+| Scene | Lever | Frame time |
+|---|---|---|
+| Airliner with 15 MAS screens, external view | MAS screens | 47.8 → 17.0 ms |
+| Same, 87 static objects in range | Far statics | 21.9 → 17.5 ms |
+| Station breaking up on re-entry, 10 vessels loaded | Secondary effects | 34.4 → 26.2 ms |
+
+Your numbers will differ.
+
+## The window
+
+The toolbar button (a gauge) opens it in flight. It shows the state, the frame time, the cost of a physics step, the mod's own cost, and one line per lever with a box to switch it off. **Target FPS**, **Near a base** and **Alert margin** are changed with the − and + buttons. **Save** keeps your choices, **Reset to defaults** forgets them. **Log snapshot** writes all the readings to `KSP.log` in one line, which is the way to measure a lever: one snapshot with its box unticked, one with it ticked.
+
+The **ON** button switches the whole mod off: every lever is released and nothing is measured.
+
+## Requirements
+
+- Kerbal Space Program 1.12.x
+- [Harmony 2](https://github.com/KSPModdingLibs/HarmonyKSP)
+
+## Installation
+
+Copy `GameData/FPSThrottle` into your `GameData` folder and make sure Harmony 2 is installed. To remove the mod, delete that folder: nothing is written to your saves.
+
+## Settings
+
+Defaults are in `GameData/FPSThrottle/FPSThrottle.cfg`, with a comment on every value, and can be changed with a ModuleManager patch on the `FPSTHROTTLE` node. What you change in the window is kept in `GameData/FPSThrottle/PluginData/settings.cfg`.
+
+## Known limitations
+
+- Works in flight only.
+- English only.
+- When the graphics card is the limit (some volumetric effect mods can do that), the levers help little: they save processor time.
+- With **Keep command parts** unticked, a probe or lander you undock on purpose is unloaded beyond 150 m like any other piece, while the governor is in Limit or above.
+- After a quickload, pieces that separated before the save count as debris only if the game classes them as Debris.
+- "Secondary effects" is written for Firefly 1.0.6 and may need an update when Firefly changes.
+- The target is a frame rate to hold, not a cap: the mod never slows the game down.
+
+## License
+
+MIT. See `LICENSE`.
