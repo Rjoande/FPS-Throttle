@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
@@ -16,6 +17,14 @@ namespace FPSThrottle
         private static Type moduleType;
         private static FieldInfo loadedField;
         private static MethodInfo removeMethod;
+
+        // Firefly's effect data per vessel; null when this version names it differently.
+        private static FieldInfo fxField;
+        private static FieldInfo fxCameraField;
+        private static FieldInfo fxTextureField;
+        private static FieldInfo fxMaterialField;
+        private static FieldInfo fxParticlesField;
+
         private static bool found;
         private static bool patched;
         private static bool failedOnce;
@@ -29,6 +38,7 @@ namespace FPSThrottle
         private float nextSweep;
         private Vessel lastActive;
         private int suppressed;
+        private readonly List<Camera> strayCameras = new List<Camera>();
 
         public override string Id => "secondaryFx";
         public override string Title => "Secondary effects";
@@ -56,6 +66,8 @@ namespace FPSThrottle
                     return;
                 }
 
+                FindEffectFields();
+
                 var harmony = new Harmony("rjoande.fpsthrottle.firefly");
                 var prefix = new HarmonyMethod(typeof(SecondaryFxLever).GetMethod(nameof(CreatePrefix), BindingFlags.Static | BindingFlags.NonPublic));
                 harmony.Patch(create, prefix: prefix);
@@ -66,6 +78,18 @@ namespace FPSThrottle
             {
                 Debug.LogError("[FPSThrottle] Firefly patch: " + e);
             }
+        }
+
+        private static void FindEffectFields()
+        {
+            FieldInfo fx = AccessTools.Field(moduleType, "fxVessel");
+            if (fx == null) return;
+            fxCameraField = AccessTools.Field(fx.FieldType, "airstreamCamera");
+            fxTextureField = AccessTools.Field(fx.FieldType, "airstreamTexture");
+            fxMaterialField = AccessTools.Field(fx.FieldType, "material");
+            fxParticlesField = AccessTools.Field(fx.FieldType, "allParticles");
+            if (fxCameraField != null && fxTextureField != null && fxMaterialField != null && fxParticlesField != null) fxField = fx;
+            else Debug.LogWarning("[FPSThrottle] Firefly: effect data not recognised, leftover effects are not cleaned up");
         }
 
         // Cameras Firefly currently has alive, for the snapshot line.
@@ -123,17 +147,76 @@ namespace FPSThrottle
                 Vessel vessel = loaded[i];
                 if (vessel == null || vessel == current) continue;
                 count++;
-                List<VesselModule> modules = vessel.vesselModules;
-                if (modules == null) continue;
-                for (int m = 0; m < modules.Count; m++)
-                {
-                    VesselModule module = modules[m];
-                    if (module == null || !moduleType.IsInstanceOfType(module)) continue;
-                    if ((bool)loadedField.GetValue(module)) removeMethod.Invoke(module, removeArgs);
-                    break;
-                }
+                VesselModule module = FireflyModule(vessel);
+                if (module == null) continue;
+                if ((bool)loadedField.GetValue(module)) removeMethod.Invoke(module, removeArgs);
+                else RemoveLeftovers(module);
             }
             suppressed = count;
+            RemoveStrayCameras();
+        }
+
+        private static VesselModule FireflyModule(Vessel vessel)
+        {
+            List<VesselModule> modules = vessel.vesselModules;
+            if (modules == null) return null;
+            for (int i = 0; i < modules.Count; i++)
+                if (modules[i] != null && moduleType.IsInstanceOfType(modules[i])) return modules[i];
+            return null;
+        }
+
+        // When a vessel loses a part Firefly drops only the envelopes, meaning to
+        // rebuild them at once. The prefix stops that, and its own removal skips a
+        // vessel in this state, so finish the job here. A vessel without effect data
+        // is built from scratch when it gets its effects back.
+        private static void RemoveLeftovers(VesselModule module)
+        {
+            if (fxField == null) return;
+            object fx = fxField.GetValue(module);
+            if (fx == null) return;
+            if (fxParticlesField.GetValue(fx) is IDictionary particles)
+            {
+                foreach (object particle in particles.Values)
+                {
+                    var system = AccessTools.Field(particle.GetType(), "system")?.GetValue(particle) as Component;
+                    if (system != null) UnityEngine.Object.Destroy(system.gameObject);
+                }
+            }
+            var material = fxMaterialField.GetValue(fx) as Material;
+            if (material != null) UnityEngine.Object.Destroy(material);
+            var camera = fxCameraField.GetValue(fx) as Camera;
+            if (camera != null) UnityEngine.Object.Destroy(camera.gameObject);
+            var texture = fxTextureField.GetValue(fx) as RenderTexture;
+            if (texture != null) UnityEngine.Object.Destroy(texture);
+            fxField.SetValue(module, null);
+        }
+
+        // A vessel destroyed in that same state leaves its camera behind, rendering
+        // for nobody. A camera that no existing vessel refers to is one of those.
+        private void RemoveStrayCameras()
+        {
+            if (fxField == null) return;
+            strayCameras.Clear();
+            Camera[] cameras = Camera.allCameras;
+            for (int i = 0; i < cameras.Length; i++)
+                if (cameras[i] != null && cameras[i].name.StartsWith(CameraPrefix, StringComparison.Ordinal)) strayCameras.Add(cameras[i]);
+
+            List<Vessel> vessels = FlightGlobals.Vessels;
+            for (int i = 0; i < vessels.Count && strayCameras.Count > 0; i++)
+            {
+                if (vessels[i] == null) continue;
+                VesselModule module = FireflyModule(vessels[i]);
+                object fx = module != null ? fxField.GetValue(module) : null;
+                if (fx != null) strayCameras.Remove(fxCameraField.GetValue(fx) as Camera);
+            }
+
+            for (int i = 0; i < strayCameras.Count; i++)
+            {
+                RenderTexture texture = strayCameras[i].targetTexture;
+                UnityEngine.Object.Destroy(strayCameras[i].gameObject);
+                if (texture != null) UnityEngine.Object.Destroy(texture);
+            }
+            strayCameras.Clear();
         }
 
         private static bool CreatePrefix(VesselModule __instance)

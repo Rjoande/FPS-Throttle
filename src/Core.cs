@@ -282,6 +282,9 @@ namespace FPSThrottle
                 line.Append(" | frame ").Append(Monitor.FrameMs.ToString("F2")).Append(" ms");
                 line.Append(" work(eof) ").Append(Monitor.EofWorkMs.ToString("F2"));
                 line.Append(" work(cameras) ").Append(Monitor.CameraWorkMs.ToString("F2"));
+                // A single stall, such as a part breaking off, shifts the averages but not the median.
+                line.Append(" median(2s) frame ").Append(Monitor.Median(WorkSource.Frame, 2000f).ToString("F2"));
+                line.Append(" work(eof) ").Append(Monitor.Median(WorkSource.EndOfFrame, 2000f).ToString("F2"));
                 line.Append(" | steps ").Append(Monitor.Steps.ToString("F2"));
                 line.Append(" step ").Append(Monitor.StepMs.ToString("F2")).Append(" ms");
                 line.Append(" fixed ").Append(Monitor.FixedMs.ToString("F2")).Append(" ms");

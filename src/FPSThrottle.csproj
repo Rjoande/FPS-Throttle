@@ -6,7 +6,7 @@
     <LangVersion>8.0</LangVersion>
     <AssemblyName>FPSThrottle</AssemblyName>
     <RootNamespace>FPSThrottle</RootNamespace>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <Product>FPS Throttle</Product>
     <Authors>Rjoande</Authors>
     <Company>Rjoande</Company>

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.2
+
+### Added
+- The snapshot line also gives the median frame and work time of the last two seconds, which a single stall does not distort.
+
+### Fixed
+- Lever "Secondary effects" left a vessel's effect camera and particles running if that vessel had just lost a part.
+- Lever "Secondary effects" now also removes the effect camera that Firefly 1.0.6 leaves behind when a vessel is destroyed.
+
 ## v0.2.1
 
 ### Fixed
