@@ -41,7 +41,7 @@ A lever whose mod is missing, or is a version it does not recognise, says so in 
 Measured by switching a single lever off and on in the same scene:
 
 | Scene | Lever | Frame time | Frame rate |
-|---|---|---|---|
+|-------|-------|------------|------------|
 | Airliner with 15 MAS screens, external view | MAS screens | 47.8 → 17.0 ms | 21 → 59 FPS |
 | Same airliner, 87 static objects switched off | Far statics | 21.9 → 17.5 ms | 46 → 57 FPS |
 | Station breaking up on re-entry, 10 vessels loaded | Secondary effects | 34.4 → 26.2 ms | 29 → 38 FPS |
