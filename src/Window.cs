@@ -43,10 +43,10 @@ namespace FPSThrottle
                 float frame = Monitor.FrameMs;
                 text.Append("Frame ").Append(frame.ToString("F1")).Append(" ms (");
                 text.Append(frame > 0f ? (1000f / frame).ToString("F0") : "-").Append(" FPS)");
-                text.Append("    Work ").Append(Monitor.WorkMs(Settings.WorkTimeSource).ToString("F1")).Append(" ms");
+                text.Append("    Work ").Append(Monitor.EofWorkMs.ToString("F1")).Append(" ms");
                 text.Append("    Steps ").Append(Monitor.Steps.ToString("F2")).Append('\n');
                 text.Append("Physics step ").Append(Monitor.StepMs.ToString("F1")).Append(" ms");
-                text.Append("    Rest of frame ").Append(Mathf.Max(0f, Monitor.WorkMs(Settings.WorkTimeSource) - Monitor.FixedMs).ToString("F1")).Append(" ms\n");
+                text.Append("    Rest of frame ").Append(Mathf.Max(0f, Monitor.EofWorkMs - Monitor.FixedMs).ToString("F1")).Append(" ms\n");
                 text.Append("Work to end of frame ").Append(Monitor.EofWorkMs.ToString("F1"));
                 text.Append(" ms, to last camera ").Append(Monitor.CameraWorkMs.ToString("F1")).Append(" ms\n");
                 float gain = Governor.CurrentGainMs;

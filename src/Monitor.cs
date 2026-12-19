@@ -5,7 +5,7 @@ using Stopwatch = System.Diagnostics.Stopwatch;
 
 namespace FPSThrottle
 {
-    internal enum WorkSource { EndOfFrame, Cameras, Frame }
+    internal enum WorkSource { EndOfFrame, Frame }
 
     // Frame timing from three PlayerLoop markers plus two "rendering is over" stamps.
     // Work time is the frame without the wait for vertical sync, which is what tells
@@ -21,7 +21,6 @@ namespace FPSThrottle
 
         private static readonly float[] frameRing = new float[Capacity];
         private static readonly float[] eofRing = new float[Capacity];
-        private static readonly float[] camRing = new float[Capacity];
         private static readonly float[] scratch = new float[Capacity];
         private static int head;
         private static int count;
@@ -52,16 +51,6 @@ namespace FPSThrottle
         public static float StepMs { get; private set; }
         public static float Steps { get; private set; }
         public static float OwnMs { get; private set; }
-
-        public static float WorkMs(WorkSource source)
-        {
-            switch (source)
-            {
-                case WorkSource.EndOfFrame: return EofWorkMs;
-                case WorkSource.Cameras: return CameraWorkMs;
-                default: return FrameMs;
-            }
-        }
 
         public static void Install()
         {
@@ -166,8 +155,7 @@ namespace FPSThrottle
         public static float Median(WorkSource source, float windowMs)
         {
             if (count == 0) return 0f;
-            float[] ring = source == WorkSource.EndOfFrame ? eofRing
-                : source == WorkSource.Cameras ? camRing : frameRing;
+            float[] ring = source == WorkSource.EndOfFrame ? eofRing : frameRing;
             int n = 0;
             float covered = 0f;
             int i = head;
@@ -193,7 +181,6 @@ namespace FPSThrottle
 
                 frameRing[head] = frame;
                 eofRing[head] = eof;
-                camRing[head] = cam;
                 head = head + 1 == Capacity ? 0 : head + 1;
                 if (count < Capacity) count++;
 

@@ -85,7 +85,7 @@ namespace FPSThrottle
                 return;
             }
 
-            float work = Monitor.Median(Settings.WorkTimeSource, 2000f);
+            float work = Monitor.Median(WorkSource.EndOfFrame, 2000f);
             if (work <= 0f) return;
             DecisionMs = work;
 

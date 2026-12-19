@@ -21,7 +21,6 @@ namespace FPSThrottle
         public static float SettleTime = 2f;
         public static float ReleaseAfter = 5f;
         public static float ReleaseBackoff = 60f;
-        public static WorkSource WorkTimeSource = WorkSource.EndOfFrame;
         public static KeyCode ToggleKey = KeyCode.None;
         public static bool Log;
 
@@ -86,7 +85,6 @@ namespace FPSThrottle
             SettleTime = 2f;
             ReleaseAfter = 5f;
             ReleaseBackoff = 60f;
-            WorkTimeSource = WorkSource.EndOfFrame;
             ToggleKey = KeyCode.None;
             Log = false;
         }
@@ -160,13 +158,6 @@ namespace FPSThrottle
             root.TryGetValue("releaseAfter", ref ReleaseAfter);
             root.TryGetValue("releaseBackoff", ref ReleaseBackoff);
             root.TryGetValue("log", ref Log);
-
-            string source = root.GetValue("workTimeSource");
-            if (!string.IsNullOrEmpty(source))
-            {
-                if (Enum.TryParse(source.Trim(), true, out WorkSource parsed)) WorkTimeSource = parsed;
-                else Debug.LogWarning("[FPSThrottle] workTimeSource '" + source + "' not recognised");
-            }
 
             string key = root.GetValue("toggleKey");
             ToggleKey = KeyCode.None;

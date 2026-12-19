@@ -272,7 +272,9 @@ namespace FPSThrottle
                 line.Append("[FPSThrottle] snapshot");
                 if (vessel != null)
                 {
-                    line.Append(" | vessel '").Append(vessel.vesselName).Append("' parts ").Append(vessel.parts.Count);
+                    // Stock craft keep a localization key as their name: resolve it for the log.
+                    string vesselName = KSP.Localization.Localizer.Format(vessel.vesselName);
+                    line.Append(" | vessel '").Append(vesselName).Append("' parts ").Append(vessel.parts.Count);
                     line.Append(" loaded ").Append(FlightGlobals.VesselsLoaded.Count);
                     line.Append(" alt ").Append(vessel.altitude.ToString("F0")).Append(" m");
                 }
