@@ -81,6 +81,30 @@ Defaults are in `GameData/FPSThrottle/FPSThrottle.cfg`, with a comment on every 
 
 Every lever so far comes from something measured on one install. If you know a mod, or a part of the stock game, that costs frames and could be slowed down or switched off while nobody is looking at it, please say so in an issue on the GitHub page: what it is, in which scene it hurts, and if you can a `KSP.log` with two snapshots. Mods that already expose a setting for it are the easiest to add.
 
+## Sending logs and screenshots
+
+If a bug is hard to describe, files help more than words. Zip them and upload the archive here — no account needed:
+
+**https://www.dropbox.com/request/3yix5g4b6kxagxwebn10**
+
+Name the zip `FPSThrottle_<issue number or forum nick>.zip` (for example `FPSThrottle_issue12.zip` or `FPSThrottle_forum-yournick.zip`) and mention it in your issue or forum post.
+
+Useful files, in order of importance:
+
+- `KSP.log`, in the KSP folder (FPS Throttle's lines start with `[FPSThrottle]`). Press **Log snapshot** while the problem is on screen, and for a frame rate problem once more with the suspect lever unticked. With `log = True` in `FPSThrottle.cfg` every change of state is logged too;
+- `Player.log`:
+  - Windows: `%USERPROFILE%\AppData\LocalLow\Squad\Kerbal Space Program\Player.log`
+  - Linux: `~/.config/unity3d/Squad/Kerbal Space Program/Player.log`
+  - macOS: `~/Library/Logs/Unity/Player.log`
+- `GameData/FPSThrottle/PluginData/settings.cfg`: what you changed in the window;
+- `GameData/ModuleManager.ConfigCache`, if a patch changes the defaults;
+- screenshots (F1, saved in `Screenshots/`), ideally with the FPS Throttle window open;
+- the save (`saves/<name>/persistent.sfs`) or the `.craft` file, if the bug depends on a specific vessel or situation.
+
+Please reproduce the problem in a fresh game session first, then quit KSP before zipping, so the logs are complete.
+
+**Privacy.** Logs contain the paths of your KSP install, which on Windows usually include your user name. Edit them out if you prefer; it does not affect the diagnosis. Dropbox asks for a name and an email before uploading: a nickname is fine. Files are deleted once the issue is closed.
+
 ## Credits
 
 Written with the help of [Claude Code](https://claude.com/claude-code) (Claude Fable 5.2).
