@@ -7,6 +7,8 @@ $kref: '#/ckan/github/Rjoande/FPS-Throttle'
 $vref: '#/ckan/ksp-avc'
 x_netkan_version_edit: '^[vV]?(?<version>.+)$'
 license: MIT
+resources:
+  homepage: https://forum.kerbalspaceprogram.com/topic/232377-112x-fps-throttle-holds-your-frame-rate-by-switching-off-what-you-are-not-looking-at-beta/
 tags:
   - plugin
   - convenience
