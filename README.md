@@ -2,8 +2,6 @@
 
 [![Version](https://img.shields.io/github/v/release/Rjoande/FPS-Throttle?include_prereleases&label=version&labelColor=1b2130&color=f2a541)](https://github.com/Rjoande/FPS-Throttle/releases)
 
-# FPS Throttle
-
 A Kerbal Space Program mod that watches the frame time while you fly and, when the game falls below the frame rate you ask for, switches off or slows down things you are not looking at. When the frame rate recovers, it gives them back.
 
 **This is a public beta (0.3.0).** It has been flown on one heavily modded install and checked on a clean one. The settings file may still change between versions.
