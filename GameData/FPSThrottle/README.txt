@@ -115,4 +115,6 @@ Written with the help of [Claude Code](https://claude.com/claude-code) (Claude F
 
 ## License
 
-MIT. See `LICENSE`.
+The mod is released under the MIT license: see `LICENSE`. The screenshots in `docs/images` are licensed under CC BY-SA 4.0 (see `docs/images/LICENSE.txt`); only the mod's window is covered, not the game graphics.
+
+Kerbal Space Program, the Kerbals and all related characters, names, marks and settings belong to their respective owners. They appear here as fan content and are not covered by this license. This project is not affiliated with or endorsed by the owners of Kerbal Space Program.
