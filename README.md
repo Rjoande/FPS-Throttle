@@ -1,4 +1,6 @@
-# FPS Throttle
+![FPS Throttle](https://rjoande.github.io/headers/fps-throttle.jpg)
+
+[![CKAN](https://img.shields.io/badge/CKAN-indexed-3fa34d?labelColor=1b2130)](https://github.com/KSP-CKAN/CKAN-meta/tree/master/FPSThrottle) [![Version](https://img.shields.io/github/v/release/Rjoande/FPS-Throttle?include_prereleases&label=version&labelColor=1b2130&color=f2a541)](https://github.com/Rjoande/FPS-Throttle/releases)
 
 A Kerbal Space Program mod that watches the frame time while you fly and, when the game falls below the frame rate you ask for, switches off or slows down things you are not looking at. When the frame rate recovers, it gives them back.
 
@@ -61,7 +63,7 @@ The **ON** button switches the whole mod off: every lever is released and nothin
 
 ## Installation
 
-Copy `GameData/FPSThrottle` into your `GameData` folder and make sure Harmony 2 is installed. To remove the mod, delete that folder: nothing is written to your saves.
+Install it with [CKAN](https://github.com/KSP-CKAN/CKAN), which also installs Harmony 2. To install by hand, copy `GameData/FPSThrottle` into your `GameData` folder and make sure Harmony 2 is installed. To remove the mod, delete that folder: nothing is written to your saves.
 
 ## Settings
 
